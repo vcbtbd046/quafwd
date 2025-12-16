@@ -4,121 +4,54 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Đăng Ký Nhận Quà Giáng Sinh - Vietcombank & FWD</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" type="text/css" href="https://npmcdn.com/flatpickr/dist/themes/material_green.css">
+
     <style>
-        body, html {
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f4f4f4; /* Màu nền nhẹ nhàng */
-        }
-
-        /* Container chính để căn giữa nội dung */
-        .container {
-            max-width: 800px; /* Chiều rộng tối đa trên máy tính */
-            margin: 0 auto;
-            background-color: #fff;
-            box-shadow: 0 0 20px rgba(0,0,0,0.1);
-        }
-
-        /* Hình ảnh poster */
-        .poster-img {
-            width: 100%;
-            height: auto;
-            display: block; /* Loại bỏ khoảng trắng thừa dưới ảnh */
-        }
-
-        /* Phần chứa nút bấm */
-        .content-area {
-            padding: 30px 20px;
-            text-align: center;
-            background-color: #165c3e; /* Màu xanh chủ đạo từ poster */
-            color: white;
-        }
-
-        /* Nút bấm chính */
-        .main-btn {
-            background-color: #d32f2f; /* Màu đỏ nổi bật */
-            color: white;
-            padding: 18px 35px;
-            font-size: 20px;
-            font-weight: bold;
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-            transition: transform 0.2s, background-color 0.2s;
-            text-transform: uppercase;
-            width: 100%; /* Nút rộng full trên điện thoại */
-            max-width: 400px; /* Giới hạn chiều rộng trên màn hình lớn */
-        }
-
-        .main-btn:hover {
-            transform: scale(1.03);
-            background-color: #b71c1c;
-        }
-
-        /* --- Các phần CSS của Modal (Popup) không đổi --- */
-        .modal {
-            display: none; 
-            position: fixed; 
-            z-index: 999; 
-            left: 0;
-            top: 0;
-            width: 100%; 
-            height: 100%; 
-            background-color: rgba(0,0,0,0.7); 
-            justify-content: center;
-            align-items: center;
-            padding: 20px; /* Thêm padding để tránh sát viền trên đt */
-            box-sizing: border-box;
-        }
-
-        .modal-content {
-            background-color: #fff;
-            padding: 30px;
-            border-radius: 15px;
-            width: 100%; /* Chiếm hết chiều ngang có thể */
-            max-width: 450px; /* Nhưng không quá rộng */
-            text-align: center;
-            position: relative;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-        }
-
-        .close {
-            position: absolute;
-            top: 10px;
-            right: 15px;
-            color: #aaa;
-            font-size: 32px;
-            font-weight: bold;
-            cursor: pointer;
-            line-height: 1;
-        }
+        body, html { margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f4f4; }
+        .container { max-width: 800px; margin: 0 auto; background-color: #fff; box-shadow: 0 0 20px rgba(0,0,0,0.1); }
+        .poster-img { width: 100%; height: auto; display: block; }
+        .content-area { padding: 30px 20px; text-align: center; background-color: #165c3e; color: white; }
+        .main-btn { background-color: #d32f2f; color: white; padding: 18px 35px; font-size: 20px; font-weight: bold; border: none; border-radius: 50px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.2s; width: 100%; max-width: 400px; text-transform: uppercase; }
+        .main-btn:hover { transform: scale(1.03); background-color: #b71c1c; }
+        .modal { display: none; position: fixed; z-index: 999; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.7); justify-content: center; align-items: center; padding: 15px; box-sizing: border-box; overflow-y: auto; }
+        .modal-content { background-color: #fff; padding: 25px; border-radius: 15px; width: 100%; max-width: 450px; text-align: left; position: relative; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+        .close { position: absolute; top: 10px; right: 15px; color: #aaa; font-size: 32px; font-weight: bold; cursor: pointer; line-height: 1; }
         .close:hover { color: #000; }
-
-        h2 { color: #165c3e; margin-top: 0; }
-        input {
-            width: 100%; padding: 14px; margin: 10px 0;
-            border: 1px solid #ddd; border-radius: 8px;
-            box-sizing: border-box; font-size: 16px;
-        }
-        .submit-btn {
-            width: 100%; background-color: #165c3e;
-            color: white; padding: 16px; margin-top: 10px;
-            border: none; border-radius: 8px;
-            cursor: pointer; font-size: 18px; font-weight: bold;
-        }
+        h2 { color: #165c3e; margin-top: 0; text-align: center; margin-bottom: 20px;}
+        .form-group { margin-bottom: 15px; }
+        .form-label { display: block; margin-bottom: 5px; font-weight: bold; color: #333; font-size: 14px; }
+        
+        /* Input Styles */
+        input[type="text"], input[type="tel"], input[type="number"] { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; font-size: 16px; }
+        
+        /* Tùy chỉnh riêng cho ô chọn ngày để có icon lịch */
+        .date-input-wrapper { position: relative; }
+        .date-input-wrapper input { background-color: #fff; cursor: pointer; }
+        
+        .radio-group { border: 1px solid #eee; padding: 10px; border-radius: 8px; }
+        .radio-item { display: flex; align-items: center; margin-bottom: 10px; cursor: pointer; }
+        .radio-item:last-child { margin-bottom: 0; }
+        .radio-item input[type="radio"] { width: 20px; height: 20px; margin-right: 10px; cursor: pointer; accent-color: #165c3e; flex-shrink: 0; }
+        .radio-item span { font-size: 16px; color: #333; }
+        #customAmountWrapper { margin-top: 5px; margin-left: 30px; display: flex; align-items: center; }
+        #customAmountInput { width: 100px !important; padding: 8px !important; margin-right: 8px; text-align: center; }
+        .submit-btn { width: 100%; background-color: #165c3e; color: white; padding: 16px; margin-top: 10px; border: none; border-radius: 8px; cursor: pointer; font-size: 18px; font-weight: bold; }
         .submit-btn:hover { background-color: #0e3d29; }
         .loader { border: 4px solid #f3f3f3; border-top: 4px solid #165c3e; border-radius: 50%; width: 24px; height: 24px; animation: spin 1s linear infinite; display: inline-block; vertical-align: middle; margin-right: 10px;}
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-        .hidden { display: none; }
+        .hidden { display: none !important; }
+        .success-box { text-align: center; color: #165c3e; font-weight: bold; margin-top: 20px; }
+
+        /* Đảm bảo lịch hiển thị đè lên trên Modal */
+        .flatpickr-calendar { z-index: 9999 !important; }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <img src="background.jpg" alt="Chương trình Giáng Sinh Vietcombank FWD" class="poster-img">
-    
+    <img src="background.jpg" alt="Poster" class="poster-img">
     <div class="content-area">
         <h2 style="margin: 0 0 20px; color: white; font-size: 22px;">Đăng ký ngay để nhận quà liền tay!</h2>
         <button class="main-btn" onclick="openForm()">ĐĂNG KÝ NHẬN QUÀ</button>
@@ -128,30 +61,62 @@
 <div id="giftFormModal" class="modal">
     <div class="modal-content">
         <span class="close" onclick="closeForm()">&times;</span>
-        <h2>Thông tin nhận quà</h2>
-        <p style="font-size: 14px; color: #666;">Vui lòng nhập chính xác thông tin của bạn.</p>
+        <h2>Thông Tin Đăng Ký</h2>
         
         <form name="submit-to-google-sheet">
-            <input type="text" name="Họ tên" placeholder="Họ và tên" required>
-            <input type="tel" name="Số điện thoại" placeholder="Số điện thoại" pattern="[0-9]{10}" required title="Vui lòng nhập 10 số điện thoại">
-            
-            <button type="submit" class="submit-btn" id="btnSubmit">Gửi Đăng Ký</button>
-            
-            <div id="loading" style="margin-top:15px; display:none; color: #165c3e; font-weight: bold;">
-                <div class="loader"></div> Đang xử lý...
+            <div class="form-group">
+                <label class="form-label">Họ và tên:</label>
+                <input type="text" name="Họ và tên" placeholder="Nhập họ và tên" required>
             </div>
+            
+            <div class="form-group">
+                <label class="form-label">Ngày, tháng, năm sinh:</label>
+                <div class="date-input-wrapper">
+                    <input type="text" id="birthdate" name="Ngày sinh" placeholder="Chọn ngày sinh (dd/mm/yyyy)" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Số điện thoại:</label>
+                <input type="tel" name="Số điện thoại" placeholder="Nhập số điện thoại" pattern="[0-9]{10}" required title="Vui lòng nhập 10 số">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Số tiền mong muốn tích lũy hàng năm:</label>
+                <div class="radio-group">
+                    <label class="radio-item"><input type="radio" name="Số tiền tích lũy" value="15 triệu" onchange="toggleOther(false)" required><span>15 triệu</span></label>
+                    <label class="radio-item"><input type="radio" name="Số tiền tích lũy" value="20 triệu" onchange="toggleOther(false)"><span>20 triệu</span></label>
+                    <label class="radio-item"><input type="radio" name="Số tiền tích lũy" value="25 triệu" onchange="toggleOther(false)"><span>25 triệu</span></label>
+                    <label class="radio-item" style="flex-wrap: wrap;">
+                        <div style="display:flex; align-items:center; width: 100%;">
+                            <input type="radio" name="Số tiền tích lũy" value="Số tiền khác" id="radioOther" onchange="toggleOther(true)"><span>Số tiền khác</span>
+                        </div>
+                        <div id="customAmountWrapper" class="hidden">
+                            <input type="number" id="customAmountInput" placeholder="Nhập số"><span>triệu</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+            <button type="submit" class="submit-btn" id="btnSubmit">Gửi Đăng Ký</button>
+            <div id="loading" style="margin-top:15px; display:none; text-align:center; color: #165c3e; font-weight: bold;"><div class="loader"></div> Đang xử lý...</div>
         </form>
-        
-        <p id="success-msg" class="hidden" style="color: #165c3e; font-weight: bold; margin-top: 20px; font-size: 18px;">🎉 Đăng ký thành công! <br><span style="font-size:14px; font-weight:normal; color:#333">Vui lòng đến chi nhánh để nhận quà.</span></p>
-        <p id="error-msg" class="hidden" style="color: #d32f2f; margin-top: 15px;">Có lỗi xảy ra. Vui lòng kiểm tra kết nối và thử lại.</p>
+        <div id="success-msg" class="hidden success-box">🎉 Đăng ký thành công! <br><span style="font-size:14px; font-weight:normal; color:#333">Cảm ơn bạn đã quan tâm.</span></div>
+        <p id="error-msg" class="hidden" style="color: #d32f2f; margin-top: 15px; text-align:center;">Có lỗi xảy ra. Vui lòng thử lại.</p>
     </div>
 </div>
 
-<script>
-    // --- CẤU HÌNH ---
-    // Dán link Google Apps Script của bạn vào đây
-    const scriptURL = 'https://script.google.com/macros/s/AKfycbyErGc83rnwRDajem1TU1gWgFUT_oukQWAJA92QqSHwOU6PcUIYEF5PVW2bYyNhdTozMg/exec'; 
-    // ----------------
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="https://npmcdn.com/flatpickr/dist/l10n/vn.js"></script> <script>
+    // --- LƯU Ý: THAY ĐỔI LINK CỦA BẠN VÀO GIỮA 2 DẤU NHÁY ĐƠN ---
+    const scriptURL = 'DÁN_LINK_GOOGLE_SCRIPT_CỦA_BẠN_VÀO_ĐÂY'; 
+    // -----------------------------------------------------------
+
+    // Kích hoạt bộ lịch cho ô ngày sinh
+    flatpickr("#birthdate", {
+        dateFormat: "d/m/Y", // Định dạng hiển thị dd/mm/yyyy
+        locale: "vn",        // Tiếng Việt
+        disableMobile: "true" // Bắt buộc dùng giao diện lịch đẹp ngay cả trên điện thoại
+    });
 
     const modal = document.getElementById("giftFormModal");
     const form = document.forms['submit-to-google-sheet'];
@@ -159,51 +124,63 @@
     const successMsg = document.getElementById("success-msg");
     const errorMsg = document.getElementById("error-msg");
     const submitBtn = document.getElementById("btnSubmit");
+    const customWrapper = document.getElementById("customAmountWrapper");
+    const customInput = document.getElementById("customAmountInput");
 
-    function openForm() {
-        modal.style.display = "flex";
-        document.body.style.overflow = "hidden"; // Khóa cuộn trang chính
+    function toggleOther(isShow) {
+        if (isShow) {
+            customWrapper.classList.remove("hidden");
+            customInput.setAttribute("required", "true");
+            customInput.focus();
+        } else {
+            customWrapper.classList.add("hidden");
+            customInput.removeAttribute("required");
+            customInput.value = "";
+        }
     }
 
+    function openForm() { modal.style.display = "flex"; document.body.style.overflow = "hidden"; }
     function closeForm() {
-        modal.style.display = "none";
-        document.body.style.overflow = "auto"; // Mở khóa cuộn
-        // Reset lại trạng thái form
+        modal.style.display = "none"; document.body.style.overflow = "auto";
         setTimeout(() => {
             successMsg.classList.add('hidden');
             errorMsg.classList.add('hidden');
             form.reset();
+            toggleOther(false);
             form.style.display = "block";
             submitBtn.style.display = "block";
             loading.style.display = "none";
-        }, 300); // Đợi hiệu ứng đóng modal xong mới reset
+        }, 300);
     }
-
-    // Đóng form khi click ra vùng ngoài
-    window.onclick = function(event) {
-        if (event.target == modal) {
-            closeForm();
-        }
-    }
+    window.onclick = function(event) { if (event.target == modal) closeForm(); }
 
     form.addEventListener('submit', e => {
         e.preventDefault();
-        
-        submitBtn.style.display = "none"; // Ẩn nút gửi
-        loading.style.display = "block"; // Hiện loading
+        submitBtn.style.display = "none";
+        loading.style.display = "block";
 
-        fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+        let data = new FormData(form);
+
+        // Lưu ý: Vì ta đã dùng Flatpickr định dạng d/m/Y nên dữ liệu trong ô input
+        // đã là dd/mm/yyyy rồi, ta KHÔNG CẦN đoạn code đảo ngược ngày tháng cũ nữa.
+        
+        // Xử lý số tiền khác
+        if (document.getElementById('radioOther').checked) {
+            let customValue = customInput.value;
+            if (customValue) { data.set('Số tiền tích lũy', customValue + ' triệu'); }
+        }
+
+        fetch(scriptURL, { method: 'POST', body: data })
             .then(response => {
                 loading.style.display = "none";
-                form.style.display = "none"; // Ẩn form
-                successMsg.classList.remove('hidden'); // Hiện thông báo thành công
-                // Tự động đóng sau 4 giây
+                form.style.display = "none";
+                successMsg.classList.remove('hidden');
                 setTimeout(closeForm, 4000);
             })
             .catch(error => {
                 console.error('Error!', error.message);
                 loading.style.display = "none";
-                submitBtn.style.display = "block"; // Hiện lại nút gửi để thử lại
+                submitBtn.style.display = "block";
                 errorMsg.classList.remove('hidden');
             });
     });
